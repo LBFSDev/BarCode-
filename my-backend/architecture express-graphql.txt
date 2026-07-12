@@ -1,0 +1,41 @@
+backend/
+│
+├── server.js
+├── app.js
+│
+├── config/
+│   └── db.js
+│
+├── graphql/
+│   ├── schema/
+│   │   ├── auth.schema.js
+│   │   ├── product.schema.js
+│   │   ├── customer.schema.js
+│   │   ├── inventory.schema.js
+│   │   ├── sales.schema.js
+│   │   └── index.js
+│   │
+│   ├── resolvers/
+│   │   ├── auth.resolver.js
+│   │   ├── product.resolver.js
+│   │   ├── customer.resolver.js
+│   │   ├── inventory.resolver.js
+│   │   ├── sales.resolver.js
+│   │   └── index.js
+│   │
+│   └── types/
+│       ├── ProductType.js
+│       ├── CustomerType.js
+│       ├── UserType.js
+│       └── ...
+│
+├── models/
+│   ├── product.model.js
+│   ├── customer.model.js
+│   ├── inventory.model.js
+│   └── sales.model.js
+│
+├── middleware/
+│   └── auth.js
+│
+└── package.json

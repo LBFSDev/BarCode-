@@ -1,0 +1,60 @@
+src
+├── config
+│   └── db.js            # Database connection pool
+├── modules
+│   ├── auth             # Sign Up & User Module
+│   │   ├── auth.graphql
+│   │   └── auth.resolvers.js
+│   ├── customers        # Customer Ledger Module
+│   │   ├── customers.graphql
+│   │   └── customers.resolvers.js
+│   ├── products         # Catalog & Scanning Module
+│   │   ├── products.graphql
+│   │   └── products.resolvers.js
+│   ├── inventory        # Stock Tracking & Auditing Module
+│   │   ├── inventory.graphql
+│   │   └── inventory.resolvers.js
+│   └── sales            # POS Transaction Processing Module
+│       ├── sales.graphql
+│       └── sales.resolvers.js
+└── server.js            # Entry point initializing Apollo Server
+
+
+or as we done make :
+
+
+src/
+├── app.js                   # Application Entry Point (Initializes Apollo Server)
+│
+├── modules/                 # ORCHESTRATION LAYER (Feature Domain Sealing)
+│   ├── auth.module.js       # Glues Auth schemas + resolvers together
+│   ├── customer.module.js   # Glues Customer schemas + resolvers together
+│   ├── inventory.module.js  # Glues Inventory schemas + resolvers together
+│   ├── product.module.js    # Glues Product schemas + resolvers together
+│   └── sales.module.js      # Glues Sales schemas + resolvers together
+│
+└── graphql/                 # TECHNICAL LAYERS
+    │
+    ├── schema/              # The "What" (API Contracts / GraphQL SDL Strings)
+    │   ├── index.js         # Combines all schema files
+    │   ├── auth.js          
+    │   ├── customer.js      
+    │   ├── inventory.js     
+    │   ├── product.js       
+    │   └── sales.js         
+    │
+    ├── types/               # The "Extensions" (Custom Scalars, Enums, Type Map Configs)
+    │   ├── index.js         
+    │   ├── authType.js      
+    │   ├── customerType.js  
+    │   ├── inventoryType.js 
+    │   ├── productType.js   
+    │   └── salesType.js     
+    │
+    └── resolvers/           # The "How" (Business Logic & Database Queries)
+        ├── index.js         # Combines all resolver execution functions
+        ├── auth.js          
+        ├── customer.js      
+        ├── inventory.js     
+        ├── product.js       
+        └── sales.js
